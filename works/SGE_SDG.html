@@ -11,22 +11,9 @@
 <style>
 .fig-svg{width:100%;height:auto;max-height:440px;display:block}
 @media(max-width:560px){.fig-svg{max-height:620px}}
-.frame .center .math{max-width:none}
-.blk h3{font-family:"IBM Plex Serif",serif;font-size:clamp(17px,1.8vw,20px);color:var(--c1);margin:0 0 6px}
-.bl{margin:0;padding-left:1.2em;display:grid;gap:6px}
-.thm{border-left:3px solid var(--c1);padding:6px 0 6px 18px;display:grid;gap:10px;text-align:left}
-.frame .thm p{margin:0;max-width:none}
-.thm .math{text-align:center}
 .slider{display:flex;align-items:center;gap:12px;font-size:15px}
 .slider input{flex:1;max-width:320px;accent-color:var(--c1)}
 .slider output{min-width:6.5em;font-variant-numeric:tabular-nums}
-.frame .math .katex{white-space:nowrap}
-@media(max-width:760px){.frame .math{overflow-x:auto}}
-.frame .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:none}
-.legend>span{display:inline-flex;align-items:center;gap:6px}
-@media(max-width:760px){.frame .math{font-size:13px}}
-#model .frame>p:first-of-type{margin-top:auto}
-#model .frame .center{margin-bottom:auto}
 </style>
 </head>
 <body>
@@ -43,10 +30,10 @@
         <div class="frame">
           <h2>Size effects</h2>
           <p>Classical elasticity misses size effects: at the microscale, smaller is stiffer.</p>
-          <div class="grow" style="flex:none"><svg class="fig-svg" id="fig-size" data-w="900" data-h="174" role="img" aria-label="Three geometrically similar cantilever plates, each half the size of the previous, under similar loads: classical elasticity predicts the same relative deflection, while with the size effect the smaller plates bend less"></svg></div>
+          <div class="grow"><svg class="fig-svg" id="fig-size" data-w="900" data-h="174" role="img" aria-label="Three geometrically similar cantilever plates, each half the size of the previous, under similar loads: classical elasticity predicts the same relative deflection, while with the size effect the smaller plates bend less"></svg></div>
           <p class="cap legend"><span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>classical elasticity</span><span><svg width="22" height="10" aria-hidden="true"><rect x="1" y="2" width="20" height="6" fill="var(--c1)" fill-opacity=".3" stroke="var(--c1)" stroke-width="1.2"/></svg>with size effect</span></p>
           <p>Strain gradient elasticity captures them with a length scale \(\iota\in(0,1]\):</p>
-          <div class="center" style="flex:none">
+          <div class="center">
             <p class="math">\( -(1-\iota^2\Delta)\big(\mu\Delta\boldsymbol u+(\lambda+\mu)\nabla\operatorname{div}\boldsymbol u\big)=\boldsymbol f\ \ \text{in }\Omega, \)</p>
             <p class="math">\( \boldsymbol u=\partial_n\boldsymbol u=\boldsymbol 0\ \ \text{on }\partial\Omega. \)</p>
           </div>
@@ -96,7 +83,7 @@
               <p class="math">\( \|\boldsymbol u-\boldsymbol u_h\|+\|\tilde{\boldsymbol\sigma}-\tilde{\boldsymbol\sigma}_h\|+\|\boldsymbol\chi-\boldsymbol\chi_h\| \)</p>
               <p class="math">\( \lesssim h^{\epsilon}\iota^{1/2-\epsilon}\|\boldsymbol f\|_{\epsilon}+h^{r+1}\|\boldsymbol f\|_{r}, \)</p>
               <p>with constants independent of \(\iota\) and \(\lambda\).</p></div>
-            <p style="margin-top:12px;text-align:left;max-width:none">The optimal rate is attained as \(\iota\ll1\) without any additional treatment.</p>
+            <p>The optimal rate is attained as \(\iota\ll1\) without any additional treatment.</p>
           </div>
           <p class="k">4 / 4</p>
         </div>

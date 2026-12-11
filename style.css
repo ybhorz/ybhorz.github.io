@@ -78,17 +78,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
 .slide{flex:0 0 100%;scroll-snap-align:start;padding:2px}
 /* one framed canvas per slide; its inside is laid out freely, slide by slide */
 .frame{position:relative;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:clamp(18px,3vw,36px) clamp(16px,3vw,40px) clamp(30px,3.6vw,44px);display:flex;flex-direction:column;gap:16px;overflow:hidden}
-.frame h2{font-size:clamp(22px,2.6vw,30px)}
-.frame p{margin:0;max-width:40em}
+.frame h2{font-size:clamp(22px,2.4vw,28px)}
+/* slide typography: two text sizes (16px body, 14px small), everything left-aligned, one text width; formulas centred */
+.frame p,.frame li{font-size:16px;line-height:1.6}
+.frame p,.frame ul,.frame ol,.frame .thm,.frame .blk{margin:0;max-width:52em}
 .frame .k{position:absolute;right:clamp(12px,2vw,20px);bottom:clamp(8px,1.4vw,14px);font-size:13px;color:var(--mute)}
 .frame .grow{display:grid}
 .frame .ph{height:100%;min-height:120px}
 .frame .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.4vw,32px);align-items:center}
 .frame .cols .ph{aspect-ratio:4/3;height:auto}
-.frame .center{display:grid;justify-content:center;text-align:center;gap:12px;padding-block:6px}
-.frame .center p{margin:0 auto}
-.frame .math{font-size:clamp(18px,2.2vw,24px)}
-.frame .cap{font-size:14px;color:var(--mute)}
+.frame .center{display:grid;gap:12px}
+.frame .math{font-size:clamp(18px,2vw,22px);text-align:center;max-width:none;overflow-x:auto;overflow-y:hidden}
+.frame .math .katex{white-space:nowrap}
+.frame .cap,.frame .legend,.frame .cap p{font-size:14px;color:var(--mute)}
+.frame .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:none}
+.frame .legend>span{display:inline-flex;align-items:center;gap:6px}
+.frame h3{font-family:"IBM Plex Serif",Georgia,serif;font-size:18px;color:var(--c1);margin:0 0 6px}
+.frame .bl{padding-left:1.2em;display:grid;gap:8px}
+.frame .thm{border-left:3px solid var(--c1);padding:4px 0 4px 18px;display:grid;gap:8px}
+.frame .thm .math{max-width:none}
+@media(max-width:760px){.frame .math{font-size:14px}}
 @media(max-width:760px){.frame .cols{grid-template-columns:minmax(0,1fr)}}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
 .arrow:disabled{opacity:.35;cursor:default}

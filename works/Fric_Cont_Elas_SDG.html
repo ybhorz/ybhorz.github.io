@@ -11,27 +11,16 @@
 <style>
 .fig-svg{width:100%;height:auto;max-height:440px;display:block}
 @media(max-width:560px){.fig-svg{max-height:620px}}
-.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
-.frame .legend{max-width:none}
-.legend>span{display:inline-flex;align-items:center;gap:6px}
 .sw{display:inline-block;width:14px;height:10px}
-.req{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:clamp(17px,1.9vw,21px)}
+.req{padding:0;list-style:none;display:grid;gap:8px}
 .req li{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline}
 .req b{font-family:"IBM Plex Serif",serif;color:var(--c1)}
 .mlist{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .mlist li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;align-items:baseline}
 .mlist b{font-weight:600;color:var(--c1)}
 @media(max-width:760px){.mlist li{grid-template-columns:1fr;gap:0}}
-.blk h3{font-family:"IBM Plex Serif",serif;font-size:clamp(17px,1.8vw,20px);color:var(--c1);margin:0 0 6px}
-.bl{margin:0;padding-left:1.2em;display:grid;gap:6px}
-.bl .math{margin:8px 0 2px;text-align:center;max-width:none}
-@media(max-width:760px){#method .math{overflow-x:auto}}
-#method .math .katex{white-space:nowrap}
-@media(max-width:760px){#method .math{font-size:11.5px}}
-.frame .center .math{max-width:none}
-.thm{border-left:3px solid var(--c1);padding:6px 0 6px 18px;display:grid;gap:10px;text-align:left}
-.frame .thm p{margin:0;max-width:none}
-.thm .math{text-align:center}
+.bl .math{margin:6px 0 2px}
+@media(max-width:760px){#method .math{font-size:12px}}
 .law{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,28px)}
 .law figure{margin:0;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;min-height:0}
 .law figure .fig-svg{flex:none}
@@ -41,7 +30,6 @@
 .frame>p.cap{padding-right:44px}
 .lawhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 @media(max-width:560px){.law{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.frame .math{font-size:14px}}
 </style>
 </head>
 <body>
@@ -66,7 +54,7 @@
       <section class="slide" id="challenge" data-label="Challenge">
         <div class="frame">
           <h2>Four requirements</h2>
-          <div class="center" style="text-align:left">
+          <div class="center">
             <ol class="req">
               <li><b>(a)</b><span>accurate contact traction</span></li>
               <li><b>(b)</b><span>exact contact–friction law</span></li>
@@ -121,7 +109,7 @@
             <div class="thm"><p><b>Theorem</b> (error estimate). If \(\boldsymbol u\in H^r\), \(3/2&lt;r&lt;5/2\), then</p>
               <p class="math">\( \|\boldsymbol\sigma-\boldsymbol\sigma_h\|+\|\boldsymbol u-\boldsymbol u_h\|+\|\boldsymbol\rho-\boldsymbol\rho_h\|_{H^{-1/2},h}\lesssim h^{r-1}, \)</p>
               <p>with constants independent of \(\lambda\).</p></div>
-            <p style="margin-top:12px;text-align:left">The first estimate of order above one for a parameter-free multiplier method for Tresca friction, with no assumption on the structure of the solution.</p>
+            <p>The first estimate of order above one for a parameter-free multiplier method for Tresca friction, with no assumption on the structure of the solution.</p>
           </div>
           <p class="k">5 / 5</p>
         </div>

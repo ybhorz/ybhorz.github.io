@@ -14,19 +14,12 @@
 .s-two{grid-template-columns:minmax(0,1fr);align-items:stretch}
 .s-two figure{margin:0;display:flex;flex-direction:column;gap:8px;min-height:0}
 .s-two figure .fig-svg{flex:none}
-.legend{display:flex;justify-content:center;gap:18px}
-.frame .legend{max-width:none}
-.legend span{display:inline-flex;align-items:center;gap:6px}
 .s-idea{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch}
 .seg{display:flex;flex-direction:column;gap:8px;margin-top:20px}
 .seg button{font:inherit;font-size:15px;text-align:left;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:var(--bg)}
-#properties .center{gap:10px}
-.thm{border-left:3px solid var(--c1);padding:6px 0 6px 18px;display:grid;gap:8px;text-align:left}
-.thm .math{text-align:center}
-.frame .thm p{margin:0;max-width:none}
 .frame .s-two{grid-template-columns:minmax(0,1fr)}
-@media(max-width:760px){.s-two,.s-idea{grid-template-columns:minmax(0,1fr)}#properties .math{font-size:15px}}
+@media(max-width:760px){.s-two,.s-idea{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -56,7 +49,7 @@
           <div class="cols s-idea">
             <div>
               <h2>Three staggered meshes from one Cartesian grid</h2>
-              <p style="margin-top:14px">A zero-order SDG scheme with the velocity \(\boldsymbol u\), pressure \(p\) and velocity gradient \(\boldsymbol\sigma\) discretized by piecewise constants on these three meshes.</p>
+              <p>A zero-order SDG scheme with the velocity \(\boldsymbol u\), pressure \(p\) and velocity gradient \(\boldsymbol\sigma\) discretized by piecewise constants on these three meshes.</p>
               <div class="seg" role="group" aria-label="Show mesh">
                 <button type="button" data-m="1">\(u_x,\ \sigma_{yx}\)</button>
                 <button type="button" data-m="0">\(u_y,\ \sigma_{xy}\)</button>
@@ -75,7 +68,7 @@
             <div class="thm"><p class="thm-h"><b>Theorem</b> (error estimates)</p>
             <p class="math">\( \|\boldsymbol\sigma-\breve{\boldsymbol\sigma}_h\|_{l^2}+\|\boldsymbol u-\boldsymbol u_h\|_{l^2}\lesssim h^2\,\|\boldsymbol u\|_{W^3_\infty} \)</p>
             <p class="math">\( \|p-p_h\|_{l^2}\lesssim h^2\big(\nu\|\boldsymbol u\|_{W^3_\infty}+\|p\|_{W^2_\infty}\big) \)</p></div>
-            <p style="margin-top:12px;text-align:left">The velocity error does not depend on the pressure, and every variable converges at second order.</p>
+            <p>The velocity error does not depend on the pressure, and every variable converges at second order.</p>
           </div>
           <p class="k">3 / 4</p>
         </div>
