@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strain gradient elasticity · Bohan Yang</title>
+<meta name="claude:search" content="Project page of an academic homepage about a hybridized SDG–mixed finite element method for strain gradient elasticity: four framed slides with the model, an interactive boundary-layer plot, the method and the error estimate, switched by labelled tabs, arrows, arrow keys or swiping.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.fig-svg{width:100%;height:auto;max-height:440px;display:block}
+@media(max-width:560px){.fig-svg{max-height:620px}}
+.frame .center .math{max-width:none}
+.blk h3{font-family:"IBM Plex Serif",serif;font-size:clamp(17px,1.8vw,20px);color:var(--c1);margin:0 0 6px}
+.bl{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.thm{border-left:3px solid var(--c1);padding:6px 0 6px 18px;display:grid;gap:10px;text-align:left}
+.frame .thm p{margin:0;max-width:none}
+.thm .math{text-align:center}
+.slider{display:flex;align-items:center;gap:12px;font-size:15px}
+.slider input{flex:1;max-width:320px;accent-color:var(--c1)}
+.slider output{min-width:6.5em;font-variant-numeric:tabular-nums}
+.frame .math .katex{white-space:nowrap}
+@media(max-width:760px){.frame .math{overflow-x:auto}}
+.frame .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:none}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:760px){.frame .math{font-size:13px}}
+#model .frame>p:first-of-type{margin-top:auto}
+#model .frame .center{margin-bottom:auto}
+</style>
+</head>
+<body>
+<header class="top wtop"><div class="wrap">
+  <div class="wl"><a class="wprev" href="Fric_Cont_Elas_SDG.html" title="Previous: Frictional contact" aria-label="Previous work: Frictional contact">‹<span>Previous work</span></a><a class="whome" href="../index.html" title="Home" aria-label="Home"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5L10 3.5L17 9.5M5 8V16.5H8.5V12H11.5V16.5H15V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></a></div>
+  <h1>Strain gradient elasticity</h1>
+  <div class="wr"><a class="wnext" href="Stokes_SDG0_Cartesian.html" title="Next: Cartesian SDG for Stokes" aria-label="Next work: Cartesian SDG for Stokes"><span>Next work</span>›</a></div>
+</div></header>
+<main class="wrap deck">
+  <div class="dots" role="tablist" aria-label="Slides"></div>
+  <div class="stage">
+    <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+      <section class="slide" id="model" data-label="Model">
+        <div class="frame">
+          <h2>Size effects</h2>
+          <p>Classical elasticity misses size effects: at the microscale, smaller is stiffer.</p>
+          <div class="grow" style="flex:none"><svg class="fig-svg" id="fig-size" data-w="900" data-h="174" role="img" aria-label="Three geometrically similar cantilever plates, each half the size of the previous, under similar loads: classical elasticity predicts the same relative deflection, while with the size effect the smaller plates bend less"></svg></div>
+          <p class="cap legend"><span><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/></svg>classical elasticity</span><span><svg width="22" height="10" aria-hidden="true"><rect x="1" y="2" width="20" height="6" fill="var(--c1)" fill-opacity=".3" stroke="var(--c1)" stroke-width="1.2"/></svg>with size effect</span></p>
+          <p>Strain gradient elasticity captures them with a length scale \(\iota\in(0,1]\):</p>
+          <div class="center" style="flex:none">
+            <p class="math">\( -(1-\iota^2\Delta)\big(\mu\Delta\boldsymbol u+(\lambda+\mu)\nabla\operatorname{div}\boldsymbol u\big)=\boldsymbol f\ \ \text{in }\Omega, \)</p>
+            <p class="math">\( \boldsymbol u=\partial_n\boldsymbol u=\boldsymbol 0\ \ \text{on }\partial\Omega. \)</p>
+          </div>
+                    <p class="k">1 / 4</p>
+        </div>
+      </section>
+      <section class="slide" id="layer" data-label="Difficulty">
+        <div class="frame">
+          <h2>Boundary layer</h2>
+          <p>For small \(\iota\), the condition \(\partial_n\boldsymbol u=\boldsymbol 0\) is absorbed into a boundary layer of thickness \(O(\iota)\).</p>
+          <div class="slider"><label for="iota">\(\iota\)</label><input id="iota" type="range" min="-2.3" max="-0.5" step="0.01" value="-1.3"><output for="iota" id="iota-out"></output></div>
+          <div class="grow"><svg class="fig-svg" id="fig-layer" data-w="900" data-h="330" data-wm="420" data-hm="280" role="img" aria-label="Strain of a one-dimensional strain gradient model: it follows the classical straight line inside the domain and bends to zero within a layer of width about iota at both ends"></svg></div>
+          <ul class="bl">
+            <li>displacement-based methods: a numerical boundary layer of thickness \(O(h)\), and a uniform rate of only \(O(h^{1/2})\)</li>
+            <li>multi-field mixed methods: mostly without a rigorous analysis</li>
+          </ul>
+          <p class="k">2 / 4</p>
+        </div>
+      </section>
+      <section class="slide" id="method" data-label="Method">
+        <div class="frame">
+          <h2>A four-field SDG–MFE method</h2>
+          <div class="blk">
+            <h3>Discretization</h3>
+            <ul class="bl">
+              <li>displacement \(\boldsymbol u\) and total stress \(\boldsymbol\sigma\): SDG spaces</li>
+              <li>Cauchy stress \(\tilde{\boldsymbol\sigma}\) and scaled hyper stress \(\boldsymbol\chi\): Raviart–Thomas pairs</li>
+              <li>strong symmetry on all three stresses</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <h3>Properties</h3>
+            <ul class="bl">
+              <li>no numerical boundary layer: \(\partial_n\boldsymbol u=\boldsymbol 0\) enters the variational form</li>
+              <li>no stabilization or penalty parameter</li>
+              <li>after hybridization, only two multipliers remain on the mesh skeleton</li>
+            </ul>
+          </div>
+          <p class="k">3 / 4</p>
+        </div>
+      </section>
+      <section class="slide" id="convergence" data-label="Convergence">
+        <div class="frame">
+          <h2>Optimal convergence, uniform in \(\iota\) and \(\lambda\)</h2>
+          <div class="center">
+            <div class="thm"><p><b>Theorem</b> (parameter robustness). For \(0&lt;\epsilon\le 1/2\),</p>
+              <p class="math">\( \|\boldsymbol u-\boldsymbol u_h\|+\|\tilde{\boldsymbol\sigma}-\tilde{\boldsymbol\sigma}_h\|+\|\boldsymbol\chi-\boldsymbol\chi_h\| \)</p>
+              <p class="math">\( \lesssim h^{\epsilon}\iota^{1/2-\epsilon}\|\boldsymbol f\|_{\epsilon}+h^{r+1}\|\boldsymbol f\|_{r}, \)</p>
+              <p>with constants independent of \(\iota\) and \(\lambda\).</p></div>
+            <p style="margin-top:12px;text-align:left;max-width:none">The optimal rate is attained as \(\iota\ll1\) without any additional treatment.</p>
+          </div>
+          <p class="k">4 / 4</p>
+        </div>
+      </section>
+    </div>
+    <div class="navrow"><button class="arrow prev" type="button" aria-label="Previous slide">‹</button><button class="arrow next" type="button" aria-label="Next slide">›</button></div>
+  </div>
+  <div class="after">
+    <p class="cite"><a href="https://arxiv.org/abs/2609.15186">B. Yang and E. T. Chung. A Hybridized Staggered Discontinuous Galerkin–Mixed Finite Element Method for Strain Gradient Elasticity. arXiv:2609.15186, 2026.</a></p>
+  </div>
+</main>
+<footer><div class="wrap"><span>Bohan Yang · The Chinese University of Hong Kong</span><span>bhyang@math.cuhk.edu.hk</span></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}]})}catch(e){}}</script>
+<script>
+{
+// slide 1: three geometrically similar cantilever plates, scaled by 1, 1/2, 1/4 (schematic, not computed):
+// classical elasticity gives the same relative deflection; with the size effect the smaller plates bend less.
+const sz=document.getElementById('fig-size');
+// Figures are drawn in a fixed reference size (data-w x data-h; data-wm x data-hm on narrow screens) and scaled by the
+// browser, so every figure keeps its proportions, and its marks and labels scale with it.
+const dims=s=>{const n=s.dataset.wm&&s.parentElement.clientWidth<(+s.dataset.nb||0.7*s.dataset.w),W=+(n?s.dataset.wm:s.dataset.w),H=+(n?s.dataset.hm:s.dataset.h),vb=`0 0 ${W} ${H}`;
+  if(s.getAttribute('viewBox')!==vb){s.setAttribute('viewBox',vb);s.style.aspectRatio=W+' / '+H;}return [W,H];};
+const fit=(s,draw)=>{let key='';const go=()=>{const [W,H]=dims(s),k=W+'x'+H;if(k!==key){key=k;draw(W,H);}};new ResizeObserver(go).observe(s.parentElement);go();};
+const drawSize=()=>{const [W]=dims(sz);
+  const sc=[1,0.5,0.25],rel=[0.22,0.13,0.06],cl=0.22,gap=0.12;
+  const tot=sc.reduce((a,b)=>a+b,0)+gap*2+0.06*3,k=Math.min((W-20)/tot,620);
+  let x0=(W-k*tot)/2,g='';const yTop=6+0.09*k;
+  sc.forEach((s,i)=>{const L=k*s,t=0.07*L,wx=x0+0.06*k,yc=yTop+0.04*k;
+    for(let y=yc-1.5*t;y<yc+1.6*t;y+=Math.max(4,t/2))g+=`<line x1="${wx}" y1="${y}" x2="${wx-6}" y2="${y+6}" stroke="var(--mute)"/>`;
+    g+=`<line x1="${wx}" y1="${yc-1.8*t}" x2="${wx}" y2="${yc+1.8*t}" stroke="var(--ink)" stroke-width="1.5"/>`;
+    const shape=d=>{const N=40,top=[],bot=[];for(let j=0;j<=N;j++){const q=j/N,w=d*L*q*q*(3-q)/2;top.push([wx+q*L,yc+w-t/2]);bot.push([wx+q*L,yc+w+t/2]);}return top.concat(bot.reverse());};
+    const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    g+=`<polygon points="${pts(shape(0))}" fill="none" stroke="var(--mute)" stroke-opacity=".5"/>`;
+    g+=`<polygon points="${pts(shape(rel[i]))}" fill="var(--c1)" fill-opacity=".3" stroke="var(--c1)" stroke-width="1.2"/>`;
+    g+=`<polygon points="${pts(shape(cl))}" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+    const tx=wx+L,al=Math.max(10,0.12*L);
+    const tip=yc+rel[i]*L-t/2-2;g+=`<line x1="${tx}" y1="${tip-al}" x2="${tx}" y2="${tip-3}" stroke="var(--ink)" stroke-width="1.3"/><path d="M${tx} ${tip}l-3.5 -6h7z" fill="var(--ink)"/>`;
+    x0+=0.06*k+L+gap*k;});
+  sz.innerHTML=g;};
+fit(sz,()=>drawSize());
+// slide 2: exact strain of the 1D model iota^2 u'''' - u'' = 1 on (0,1), u = u' = 0 at both ends:
+// u'(x) = (1/2 - x) + sinh((x - 1/2)/iota) / (2 sinh(1/(2 iota))), written with exponentials for small iota.
+const svg=document.getElementById('fig-layer'),inp=document.getElementById('iota'),out=document.getElementById('iota-out');
+const strain=(x,io)=>{const s=x-0.5;return -s+(Math.exp((s-0.5)/io)-Math.exp((-s-0.5)/io))/(2*(1-Math.exp(-1/io)))};
+const draw=()=>{const [W,H]=dims(svg);
+  const io=10**(+inp.value);out.textContent='= '+(io<0.01?io.toFixed(4):io.toFixed(3));
+  const ml=44,mr=14,mt=12,mb=28,w=W-ml-mr,h=H-mt-mb,X=x=>ml+x*w,Y=v=>mt+h/2-v/0.6*h/2;let g='';
+  const L=Math.min(io,0.5);
+  g+=`<rect x="${X(0)}" y="${mt}" width="${X(L)-X(0)}" height="${h}" fill="var(--c3)" fill-opacity=".16"/><rect x="${X(1-L)}" y="${mt}" width="${X(1)-X(1-L)}" height="${h}" fill="var(--c3)" fill-opacity=".16"/>`;
+  g+=`<line x1="${ml}" y1="${Y(0)}" x2="${ml+w}" y2="${Y(0)}" stroke="var(--mute)"/><rect x="${ml}" y="${mt}" width="${w}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
+  g+=`<line x1="${X(0)}" y1="${Y(0.5)}" x2="${X(1)}" y2="${Y(-0.5)}" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  const N=Math.max(400,Math.ceil(4/io));let d='';
+  for(let i=0;i<=N;i++){const x=i/N;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(strain(x,io)).toFixed(1);}
+  g+=`<path d="${d}" fill="none" stroke="var(--c1)" stroke-width="2.2"/>`;
+  for(const v of [0.5,0,-0.5])g+=`<text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`;
+  for(const x of [0,0.5,1])g+=`<text x="${X(x)}" y="${mt+h+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${x}</text>`;
+  if(X(L)-X(0)>26)g+=`<text x="${(X(0)+X(L))/2}" y="${mt+16}" text-anchor="middle" font-size="12" fill="var(--ink)">ι</text>`;
+  svg.innerHTML=g;};
+fit(svg,()=>draw());inp.addEventListener('input',draw);
+}
+</script>
+<script src="../deck.js"></script>
+</body>
+</html>

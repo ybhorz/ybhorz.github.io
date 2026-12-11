@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartesian SDG for Stokes · Bohan Yang</title>
+<meta name="claude:search" content="Project page of an academic homepage about a numerical method for Stokes flow on Cartesian grids: four framed slides with drawings, an interactive mesh diagram and error estimates, switched by labelled tabs, arrows, arrow keys or swiping.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.fig-svg{width:100%;height:auto;max-height:440px;display:block}
+@media(max-width:560px){.fig-svg{max-height:620px}}
+.s-two{grid-template-columns:minmax(0,1fr);align-items:stretch}
+.s-two figure{margin:0;display:flex;flex-direction:column;gap:8px;min-height:0}
+.s-two figure .fig-svg{flex:none}
+.legend{display:flex;justify-content:center;gap:18px}
+.frame .legend{max-width:none}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.s-idea{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch}
+.seg{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+.seg button{font:inherit;font-size:15px;text-align:left;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:var(--bg)}
+#properties .center{gap:10px}
+.thm{border-left:3px solid var(--c1);padding:6px 0 6px 18px;display:grid;gap:8px;text-align:left}
+.thm .math{text-align:center}
+.frame .thm p{margin:0;max-width:none}
+.frame .s-two{grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.s-two,.s-idea{grid-template-columns:minmax(0,1fr)}#properties .math{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top wtop"><div class="wrap">
+  <div class="wl"><a class="wprev" href="SGE_SDG.html" title="Previous: Strain gradient elasticity" aria-label="Previous work: Strain gradient elasticity">‹<span>Previous work</span></a><a class="whome" href="../index.html" title="Home" aria-label="Home"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5L10 3.5L17 9.5M5 8V16.5H8.5V12H11.5V16.5H15V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></a></div>
+  <h1>Cartesian SDG for Stokes</h1>
+  <div class="wr"><a class="wnext" href="UniFEM.html" title="Next: Unified FEM software" aria-label="Next work: Unified FEM software"><span>Next work</span>›</a></div>
+</div></header>
+<main class="wrap deck">
+  <div class="dots" role="tablist" aria-label="Slides"></div>
+  <div class="stage">
+    <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+      <section class="slide" id="motivation" data-label="Motivation">
+        <div class="frame">
+          <h2>Why Cartesian grids?</h2>
+          <p>Standard SDG relies on composite meshes with staggered continuity: hard to implement, and many degrees of freedom.</p>
+          <div class="cols s-two">
+            <figure><svg class="fig-svg" id="fig-composite" data-w="520" data-h="330" role="img" aria-label="Composite mesh: each triangle split at an interior point, with two velocity unknowns on every edge of the original triangles and two velocity-gradient unknowns on every interior edge and one pressure unknown in every triangle"></svg>
+              <p class="cap legend"><span><svg width="12" height="12" aria-hidden="true"><rect x="2" y="2" width="8" height="8" fill="none" stroke="var(--c1)" stroke-width="1.5"/></svg>velocity</span><span><svg width="12" height="12" aria-hidden="true"><path d="M6 1L11 6L6 11L1 6Z" fill="none" stroke="var(--c2)" stroke-width="1.5"/></svg>velocity gradient</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.2" fill="none" stroke="var(--c3)" stroke-width="1.5"/></svg>pressure</span></p></figure>
+          </div>
+          <p>We turn to Cartesian grids: simple to implement, and with the potential for higher-order convergence than general meshes.</p>
+          <p class="k">1 / 4</p>
+        </div>
+      </section>
+      <section class="slide" id="idea" data-label="Idea">
+        <div class="frame">
+          <div class="cols s-idea">
+            <div>
+              <h2>Three staggered meshes from one Cartesian grid</h2>
+              <p style="margin-top:14px">A zero-order SDG scheme with the velocity \(\boldsymbol u\), pressure \(p\) and velocity gradient \(\boldsymbol\sigma\) discretized by piecewise constants on these three meshes.</p>
+              <div class="seg" role="group" aria-label="Show mesh">
+                <button type="button" data-m="1">\(u_x,\ \sigma_{yx}\)</button>
+                <button type="button" data-m="0">\(u_y,\ \sigma_{xy}\)</button>
+                <button type="button" data-m="2">\(p\)</button>
+              </div>
+            </div>
+            <svg class="fig-svg" id="fig-glue" data-w="500" data-h="400" role="img" aria-label="Cartesian grid split by diagonals, with triangles glued into the quadrilateral cells of the selected mesh"></svg>
+          </div>
+          <p class="k">2 / 4</p>
+        </div>
+      </section>
+      <section class="slide" id="properties" data-label="Properties">
+        <div class="frame">
+          <h2>Pressure-robust and superconvergent</h2>
+          <div class="center">
+            <div class="thm"><p class="thm-h"><b>Theorem</b> (error estimates)</p>
+            <p class="math">\( \|\boldsymbol\sigma-\breve{\boldsymbol\sigma}_h\|_{l^2}+\|\boldsymbol u-\boldsymbol u_h\|_{l^2}\lesssim h^2\,\|\boldsymbol u\|_{W^3_\infty} \)</p>
+            <p class="math">\( \|p-p_h\|_{l^2}\lesssim h^2\big(\nu\|\boldsymbol u\|_{W^3_\infty}+\|p\|_{W^2_\infty}\big) \)</p></div>
+            <p style="margin-top:12px;text-align:left">The velocity error does not depend on the pressure, and every variable converges at second order.</p>
+          </div>
+          <p class="k">3 / 4</p>
+        </div>
+      </section>
+      <section class="slide" id="beyond" data-label="Beyond Cartesian">
+        <div class="frame">
+          <h2>Beyond Cartesian grids</h2>
+          <p>The construction and its properties carry over to non-Cartesian quadrilateral meshes, such as distorted and annular meshes.</p>
+          <div class="grow"><svg class="fig-svg" id="fig-maps" data-w="900" data-h="420" data-wm="420" data-hm="210" role="img" aria-label="A distorted quadrilateral mesh of the unit square and a quadrilateral mesh of an annulus, both images of Cartesian grids"></svg></div>
+          <p class="k">4 / 4</p>
+        </div>
+      </section>
+    </div>
+    <div class="navrow"><button class="arrow prev" type="button" aria-label="Previous slide">‹</button><button class="arrow next" type="button" aria-label="Next slide">›</button></div>
+  </div>
+  <div class="after">
+    <p class="cite"><a href="https://arxiv.org/abs/2609.24232">B. Yang and E. T. Chung. An Implementation-Friendly SDG Scheme based on Cartesian Grids for Stokes Equations with Pressure Robustness and Superconvergence. arXiv:2609.24232, 2026.</a></p>
+  </div>
+</main>
+<footer><div class="wrap"><span>Bohan Yang · The Chinese University of Hong Kong</span><span>bhyang@math.cuhk.edu.hk</span></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}]})}catch(e){}}</script>
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const css=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim()||'#1d1f22';
+// Figures are drawn in a fixed reference size (data-w x data-h; data-wm x data-hm on narrow screens) and scaled by the
+// browser, so every figure keeps its proportions, and its marks and labels scale with it.
+const dims=s=>{const n=s.dataset.wm&&s.parentElement.clientWidth<(+s.dataset.nb||0.7*s.dataset.w),W=+(n?s.dataset.wm:s.dataset.w),H=+(n?s.dataset.hm:s.dataset.h),vb=`0 0 ${W} ${H}`;
+  if(s.getAttribute('viewBox')!==vb){s.setAttribute('viewBox',vb);s.style.aspectRatio=W+' / '+H;}return [W,H];};
+const fit=(s,draw)=>{let key='';const go=()=>{const [W,H]=dims(s),k=W+'x'+H;if(k!==key){key=k;draw(W,H);}};new ResizeObserver(go).observe(s.parentElement);go();};
+// slide 1, left: composite mesh (each triangle split at its centroid) with its unknowns:
+// two velocity unknowns on every edge of the original triangles, two gradient unknowns on every interior edge,
+// one pressure unknown per original triangle (drawn at its split point)
+const comp=document.getElementById('fig-composite');
+fit(comp,(W,H)=>{
+  const pad=14,cx=W/2,cy=H/2,R=Math.min(W,H/0.86)/2-pad,s=Math.max(3,R*0.024),d=s*1.6;
+  const ring=[...Array(6)].map((_,k)=>[cx+R*Math.cos(Math.PI/3*k+0.2),cy+R*0.86*Math.sin(Math.PI/3*k+0.2)]);
+  const mid=[cx+R*0.08,cy-R*0.05];
+  const primal=[],dual=[],cent=[];let g='';
+  for(let k=0;k<6;k++){primal.push([mid,ring[k]],[ring[k],ring[(k+1)%6]]);}
+  for(let k=0;k<6;k++){const t=[mid,ring[k],ring[(k+1)%6]],c=[(t[0][0]+t[1][0]+t[2][0])/3,(t[0][1]+t[1][1]+t[2][1])/3];
+    cent.push(c);for(const v of t)dual.push([c,v]);
+    g+=`<polygon points="${t.map(v=>v.join(',')).join(' ')}" fill="var(--c1)" fill-opacity=".06" stroke="none"/>`;}
+  for(const [a,b] of dual)g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
+  for(const [a,b] of primal)g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  const two=(a,b)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];return [[m[0]-d*u[0],m[1]-d*u[1]],[m[0]+d*u[0],m[1]+d*u[1]]]};
+  for(const e of primal)for(const p of two(...e))g+=`<rect x="${p[0]-s}" y="${p[1]-s}" width="${2*s}" height="${2*s}" fill="var(--bg)" stroke="var(--c1)" stroke-width="1.4"/>`;
+  for(const e of dual)for(const p of two(...e))g+=`<path d="M${p[0]} ${p[1]-s*1.3}L${p[0]+s*1.3} ${p[1]}L${p[0]} ${p[1]+s*1.3}L${p[0]-s*1.3} ${p[1]}Z" fill="var(--bg)" stroke="var(--c2)" stroke-width="1.4"/>`;
+  for(const c of cent)g+=`<circle cx="${c[0]}" cy="${c[1]}" r="${s*1.2}" fill="var(--bg)" stroke="var(--c3)" stroke-width="1.4"/>`;
+  comp.innerHTML=g;
+});
+// slide 4: smooth images of Cartesian grids (sinusoidal map of the unit square; polar map onto an annulus)
+const maps=document.getElementById('fig-maps');
+fit(maps,(W,H)=>{
+  const gap=Math.min(48,W*0.06),S=Math.min((W-gap-8)/2,H-8),ox=(W-2*S-gap)/2,oy=(H-S)/2;let g='';
+  const mesh=(F,nx,ny)=>{for(let i=0;i<=nx;i++){g+=`<polyline points="${[...Array(ny+1)].map((_,j)=>F(i/nx,j/ny).join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`}
+    for(let j=0;j<=ny;j++){g+=`<polyline points="${[...Array(nx+1)].map((_,i)=>F(i/nx,j/ny).join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`}};
+  const sw=(x,y)=>{const b=0.1*Math.sin(2*Math.PI*x)*Math.sin(2*Math.PI*y);return [ox+S*(x+b),oy+S*(1-(y+b))]};
+  mesh(sw,8,8);
+  const cx=ox+S+gap+S/2,cy=oy+S/2,r2=S/2-2,r1=r2/2;
+  mesh((x,y)=>{const r=r1+x*(r2-r1),t=2*Math.PI*y;return [cx+r*Math.cos(t),cy-r*Math.sin(t)]},4,24);
+  maps.innerHTML=g;
+});
+// slide 2: gluing triangles across horizontal, vertical or diagonal edges
+const glue=document.getElementById('fig-glue'),btns=[...document.querySelectorAll('.seg button')];
+const order=btns.map(b=>+b.dataset.m);
+let mode=order[0],auto=true;
+const drawGlue=(W,H)=>{
+  const n=5,m=4,pad=18,sz=Math.min((W-2*pad)/n,(H-2*pad)/m),ox=(W-n*sz)/2,oy=(H-m*sz)/2;
+  const P=(i,j)=>[ox+i*sz,oy+(m-j)*sz];
+  // cell (i,j): lower-right triangle L=[(i,j),(i+1,j),(i+1,j+1)], upper-left U=[(i,j),(i+1,j+1),(i,j+1)]
+  const tri=(i,j,u)=>u?[P(i,j),P(i+1,j+1),P(i,j+1)]:[P(i,j),P(i+1,j),P(i+1,j+1)];
+  const pairs=[];
+  // neighbouring cells differ by one row (mode 0) or one column (mode 1), so colour by that parity
+  if(mode===0){for(let i=0;i<n;i++)for(let j=0;j<=m;j++)pairs.push({t:[j<m?tri(i,j,0):null,j>0?tri(i,j-1,1):null],q:j%2});}
+  else if(mode===1){for(let j=0;j<m;j++)for(let i=0;i<=n;i++)pairs.push({t:[i<n?tri(i,j,1):null,i>0?tri(i-1,j,0):null],q:i%2});}
+  else {for(let i=0;i<n;i++)for(let j=0;j<m;j++)pairs.push({t:[tri(i,j,0),tri(i,j,1)],q:(i+j)%2});}
+  const fills=['var(--c1)','var(--c2)'];let g='';
+  for(const pr of pairs){const parts=pr.t.filter(Boolean);
+    for(const t of parts)g+=`<polygon points="${t.map(v=>v.join(',')).join(' ')}" fill="${fills[pr.q]}" fill-opacity=".24" stroke="none"/>`;}
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++)for(const u of [0,1]){const t=tri(i,j,u);g+=`<polygon points="${t.map(v=>v.join(',')).join(' ')}" fill="none" stroke="var(--mute)" stroke-width="1" stroke-dasharray="${mode===2?'':'3 3'}"/>`;}
+  // glued edges disappear: draw the quadrilateral outlines bold
+  const bold=[];
+  for(let i=0;i<=n;i++)for(let j=0;j<m;j++){if(mode!==1||i===0||i===n)bold.push([P(i,j),P(i,j+1)]);}
+  for(let j=0;j<=m;j++)for(let i=0;i<n;i++){if(mode!==0||j===0||j===m)bold.push([P(i,j),P(i+1,j)]);}
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){if(mode!==2)bold.push([P(i,j),P(i+1,j+1)]);}
+  for(const [a,b] of bold)g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--ink)" stroke-width="1.8"/>`;
+  glue.innerHTML=g;
+};
+const redraw=()=>{const [W,H]=dims(glue);drawGlue(W,H);btns.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===mode?'true':'false'))};
+fit(glue,()=>redraw());
+btns.forEach(b=>b.addEventListener('click',()=>{auto=false;mode=+b.dataset.m;redraw()}));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=setInterval(()=>{if(!auto||reduce)return;mode=order[(order.indexOf(mode)+1)%3];redraw()},2600);
+redraw();
+}
+</script>
+<script src="../deck.js"></script>
+</body>
+</html>

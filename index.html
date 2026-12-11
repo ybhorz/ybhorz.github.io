@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bohan Yang</title>
+<meta name="claude:search" content="Academic homepage of Bohan Yang: short personal information, research interests, a two-by-two grid of illustrated tiles leading to one page per research project, and full lists of publications and software.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="name" href="index.html">Bohan Yang</a>
+  <nav><a href="#research">Research</a><a href="#publications">Publications</a><a href="#software">Software</a><a href="cv.pdf">CV</a></nav>
+</div></header>
+
+<section class="band heroband"><div class="wrap intro">
+  <div>
+    <h1>Bohan Yang</h1>
+    <p class="role">Ph.D. candidate in Mathematics, The Chinese University of Hong Kong<br>Advisor: Eric T. Chung · Expected graduation: 2027</p>
+    <div class="contact"><span>bhyang@math.cuhk.edu.hk</span><a href="https://github.com/ybhorz">GitHub</a><a href="cv.pdf">CV (PDF)</a></div>
+  </div>
+  <div class="interests">
+    <h2>Research interests</h2>
+    <ul>
+      <li>Numerical analysis of partial differential equations, with a focus on discretizations whose structure itself naturally yields the desired properties: stability and optimal convergence, robustness in the physical parameters and between coupled variables and exact preservation of physical laws and structures, without additional treatments and discretization parameters.</li>
+      <li>Recent work: staggered discontinuous Galerkin (SDG) methods and problems that exploit their distinctive features, including incompressible flow, strain gradient elasticity and frictional contact.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="research" class="band sect"><div class="wrap">
+  <h2>Research</h2>
+  <div class="tiles">
+    <a class="tile" href="works/Fric_Cont_Elas_SDG.html"><svg class="cover" data-c="fric" aria-hidden="true"></svg><h3>Frictional contact</h3></a>
+    <a class="tile" href="works/SGE_SDG.html"><svg class="cover" data-c="sge" aria-hidden="true"></svg><h3>Strain gradient elasticity</h3></a>
+    <a class="tile" href="works/Stokes_SDG0_Cartesian.html"><svg class="cover" data-c="stokes" aria-hidden="true"></svg><h3>Cartesian SDG for Stokes</h3></a>
+    <a class="tile" href="works/UniFEM.html"><svg class="cover" data-c="unifem" aria-hidden="true"></svg><h3>Unified FEM software</h3></a>
+  </div>
+</div></section>
+
+<section id="publications" class="band sect"><div class="wrap">
+  <h2>Publications</h2>
+  <ol class="pubs">
+    <li><span class="t">An Optimally Convergent and Locking-Free Multiplier Method for Signorini-Tresca Frictional Contact Based on Strongly Symmetric Staggered Discontinuous Galerkin.</span> B. Yang and E. T. Chung. <span class="v">arXiv:2612.10387, 2026.</span> <span class="l"><a href="https://arxiv.org/abs/2612.10387">arXiv</a><a href="works/Fric_Cont_Elas_SDG.html">Overview →</a></span></li>
+    <li><span class="t">A Hybridized Staggered Discontinuous Galerkin–Mixed Finite Element Method for Strain Gradient Elasticity.</span> B. Yang and E. T. Chung. <span class="v">arXiv:2609.15186, 2026.</span> <span class="l"><a href="https://arxiv.org/abs/2609.15186">arXiv</a><a href="works/SGE_SDG.html">Overview →</a></span></li>
+    <li><span class="t">An Implementation-Friendly SDG Scheme based on Cartesian Grids for Stokes Equations with Pressure Robustness and Superconvergence.</span> B. Yang and E. T. Chung. <span class="v">arXiv:2609.24232, 2026. Revision submitted to Journal of Computational Physics.</span> <span class="l"><a href="https://arxiv.org/abs/2609.24232">arXiv</a><a href="works/Stokes_SDG0_Cartesian.html">Overview →</a></span></li>
+    <li><span class="t">A quasi-pressure-robust and locking-free finite element method for poroelasticity problems.</span> B. Yang, H. Li and H. Rui. <span class="v">Computers and Mathematics with Applications 219 (2026) 1–20.</span> <span class="l"><a href="https://doi.org/10.1016/j.camwa.2026.06.032">DOI</a><a href="https://github.com/ybhorz/LR-MFE-for-Poroelasticity">Code</a></span></li>
+    <li><span class="t">A Robust Discrete Scheme based on Staggered Grids for Poroelastic-Elastic Coupled Problems.</span> B. Yang and H. Rui. <span class="v">Journal of Scientific Computing 95 (2023), Article 25.</span> <span class="l"><a href="https://doi.org/10.1007/s10915-023-02149-x">DOI</a></span></li>
+  </ol>
+</div></section>
+
+<section id="software" class="band sect"><div class="wrap">
+  <h2>Software</h2>
+  <ul class="pubs" style="list-style:none;padding-left:0">
+    <li><span class="t">UniFEM</span> <span class="v">v2.0.1, MATLAB, MIT license.</span> A unified finite element software framework that implements new elements and schemes directly from their mathematical formulation. <span class="l"><a href="https://github.com/ybhorz/UniFEM">GitHub</a><a href="works/UniFEM.html">Overview →</a></span></li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap"><span>Bohan Yang · Department of Mathematics, The Chinese University of Hong Kong, Shatin, Hong Kong</span><span>bhyang@math.cuhk.edu.hk · Updated December 2026</span></div></footer>
+<script src="covers.js"></script>
+</body>
+</html>

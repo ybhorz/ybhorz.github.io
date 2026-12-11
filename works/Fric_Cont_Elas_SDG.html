@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frictional contact · Bohan Yang</title>
+<meta name="claude:search" content="Project page of an academic homepage about a multiplier method for frictional contact of nearly incompressible bodies: five framed slides with a contact schematic, the requirements, the discrete contact-friction law, node values from a Hertz-type test and the error estimate, switched by labelled tabs, arrows, arrow keys or swiping.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+.fig-svg{width:100%;height:auto;max-height:440px;display:block}
+@media(max-width:560px){.fig-svg{max-height:620px}}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+.frame .legend{max-width:none}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:10px}
+.req{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:clamp(17px,1.9vw,21px)}
+.req li{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline}
+.req b{font-family:"IBM Plex Serif",serif;color:var(--c1)}
+.mlist{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.mlist li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;align-items:baseline}
+.mlist b{font-weight:600;color:var(--c1)}
+@media(max-width:760px){.mlist li{grid-template-columns:1fr;gap:0}}
+.blk h3{font-family:"IBM Plex Serif",serif;font-size:clamp(17px,1.8vw,20px);color:var(--c1);margin:0 0 6px}
+.bl{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.bl .math{margin:8px 0 2px;text-align:center;max-width:none}
+@media(max-width:760px){#method .math{overflow-x:auto}}
+#method .math .katex{white-space:nowrap}
+@media(max-width:760px){#method .math{font-size:11.5px}}
+.frame .center .math{max-width:none}
+.thm{border-left:3px solid var(--c1);padding:6px 0 6px 18px;display:grid;gap:10px;text-align:left}
+.frame .thm p{margin:0;max-width:none}
+.thm .math{text-align:center}
+.law{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,28px)}
+.law figure{margin:0;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;min-height:0}
+.law figure .fig-svg{flex:none}
+.seg{display:flex;gap:8px}
+.seg button{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:var(--bg)}
+.frame>p.cap{padding-right:44px}
+.lawhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+@media(max-width:560px){.law{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.frame .math{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top wtop"><div class="wrap">
+  <div class="wl"><a class="wprev" href="UniFEM.html" title="Previous: Unified FEM software" aria-label="Previous work: Unified FEM software">‹<span>Previous work</span></a><a class="whome" href="../index.html" title="Home" aria-label="Home"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5L10 3.5L17 9.5M5 8V16.5H8.5V12H11.5V16.5H15V8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></a></div>
+  <h1>Frictional contact</h1>
+  <div class="wr"><a class="wnext" href="SGE_SDG.html" title="Next: Strain gradient elasticity" aria-label="Next work: Strain gradient elasticity"><span>Next work</span>›</a></div>
+</div></header>
+<main class="wrap deck">
+  <div class="dots" role="tablist" aria-label="Slides"></div>
+  <div class="stage">
+    <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+      <section class="slide" id="motivation" data-label="Motivation">
+        <div class="frame">
+          <h2>Soft contact</h2>
+          <p>Frictional contact of nearly incompressible bodies arises, for example, in the soft layers of robotic fingertips and tactile sensors, where the contact traction and the stick–slip state are the quantities of interest.</p>
+          <div class="grow"><svg class="fig-svg" id="fig-scene" data-w="640" data-h="340" data-wm="400" data-hm="300" role="img" aria-label="An elastic block clamped at the bottom; a rigid cylinder presses on its top and drags it sideways; the top contact boundary is split into separation, slip and stick zones"></svg></div>
+          <p class="cap legend"><span><i class="sw" style="background:var(--c3)"></i>stick</span><span><i class="sw" style="background:var(--c2)"></i>slip</span><span><i class="sw" style="background:var(--mute);opacity:.5"></i>separation</span></p>
+          <p class="k">1 / 5</p>
+        </div>
+      </section>
+      <section class="slide" id="challenge" data-label="Challenge">
+        <div class="frame">
+          <h2>Four requirements</h2>
+          <div class="center" style="text-align:left">
+            <ol class="req">
+              <li><b>(a)</b><span>accurate contact traction</span></li>
+              <li><b>(b)</b><span>exact contact–friction law</span></li>
+              <li><b>(c)</b><span>optimal convergence under low regularity</span></li>
+              <li><b>(d)</b><span>no locking as \(\lambda\to\infty\)</span></li>
+            </ol>
+          </div>
+          <p>Penalty and Nitsche methods satisfy the law only approximately and need tuned parameters; multiplier methods have proven rates of at most one and require assumptions on the structure of the solution.</p>
+          <p class="k">2 / 5</p>
+        </div>
+      </section>
+      <section class="slide" id="method" data-label="Method">
+        <div class="frame">
+          <h2>A multiplier method based on SDG</h2>
+          <div class="blk">
+            <h3>Discretization</h3>
+            <ul class="bl">
+              <li>stress \(\boldsymbol\sigma\) and displacement \(\boldsymbol u\): strongly symmetric SDG</li>
+              <li>contact traction \(\boldsymbol\rho\): edgewise constant or linear on the contact edges</li>
+              <li>contact and friction conditions: imposed at the edge means or the Gauss points</li>
+            </ul>
+          </div>
+          <div class="blk">
+            <h3>Properties</h3>
+            <ul class="bl">
+              <li>exact discrete contact–friction law at every contact node \(\kappa\):
+                <p class="math">\( u^\kappa_{h,n}\le\mathfrak g^\kappa,\quad \rho^\kappa_{h,n}\le 0,\quad \rho^\kappa_{h,n}\big(u^\kappa_{h,n}-\mathfrak g^\kappa\big)=0, \)</p>
+                <p class="math">\( |\rho^\kappa_{h,t}|\le\mathfrak s^\kappa,\quad \rho^\kappa_{h,t}\big(u^\kappa_{h,t}-\mathfrak w^\kappa_t\big)=-\mathfrak s^\kappa\big|u^\kappa_{h,t}-\mathfrak w^\kappa_t\big|; \)</p></li>
+              <li>no penalty, Nitsche or stabilization parameter.</li>
+            </ul>
+          </div>
+          <p class="k">3 / 5</p>
+        </div>
+      </section>
+      <section class="slide" id="exact" data-label="Exact law">
+        <div class="frame">
+          <div class="lawhead"><h2>Stick, slip and separation, read off directly</h2>
+            <div class="seg" role="group" aria-label="Lamé parameter"><button type="button" data-l="1">\(\lambda=1\)</button><button type="button" data-l="10000">\(\lambda=10^4\)</button></div></div>
+          <div class="law">
+            <figure><svg class="fig-svg" id="fig-normal" data-w="440" data-h="340" data-wm="320" data-hm="250" role="img" aria-label="Normal law at the contact nodes: the gap margin is zero in the contact zone and the normal traction is zero outside it"></svg>
+              <p class="cap legend"><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="var(--c1)"/></svg>\(\mathfrak g-u_{h,n}\)</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="var(--bg)" stroke="var(--c2)" stroke-width="1.5"/></svg>\(\rho_{h,n}\)</span><span><i class="sw" style="background:var(--c1);opacity:.25"></i>separation</span></p></figure>
+            <figure><svg class="fig-svg" id="fig-tangential" data-w="440" data-h="340" data-wm="320" data-hm="250" role="img" aria-label="Friction law at the contact nodes: the slip is zero in the stick zone and the friction margin is zero in the slip zones"></svg>
+              <p class="cap legend"><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="var(--c1)"/></svg>\(u_{h,t}-\mathfrak w_t\)</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="var(--bg)" stroke="var(--c2)" stroke-width="1.5"/></svg>\(\mathfrak s-|\rho_{h,t}|\)</span><span><i class="sw" style="background:var(--c3);opacity:.35"></i>stick</span><span><i class="sw" style="background:var(--c2);opacity:.18"></i>slip</span></p></figure>
+          </div>
+          <p class="k">4 / 5</p>
+        </div>
+      </section>
+      <section class="slide" id="convergence" data-label="Convergence">
+        <div class="frame">
+          <h2>Optimal convergence and locking-free</h2>
+          <div class="center">
+            <div class="thm"><p><b>Theorem</b> (error estimate). If \(\boldsymbol u\in H^r\), \(3/2&lt;r&lt;5/2\), then</p>
+              <p class="math">\( \|\boldsymbol\sigma-\boldsymbol\sigma_h\|+\|\boldsymbol u-\boldsymbol u_h\|+\|\boldsymbol\rho-\boldsymbol\rho_h\|_{H^{-1/2},h}\lesssim h^{r-1}, \)</p>
+              <p>with constants independent of \(\lambda\).</p></div>
+            <p style="margin-top:12px;text-align:left">The first estimate of order above one for a parameter-free multiplier method for Tresca friction, with no assumption on the structure of the solution.</p>
+          </div>
+          <p class="k">5 / 5</p>
+        </div>
+      </section>
+    </div>
+    <div class="navrow"><button class="arrow prev" type="button" aria-label="Previous slide">‹</button><button class="arrow next" type="button" aria-label="Next slide">›</button></div>
+  </div>
+  <div class="after">
+    <p class="cite"><a href="https://arxiv.org/abs/2612.10387">B. Yang and E. T. Chung. An Optimally Convergent and Locking-Free Multiplier Method for Signorini-Tresca Frictional Contact Based on Strongly Symmetric Staggered Discontinuous Galerkin. arXiv:2612.10387, 2026.</a></p>
+  </div>
+</main>
+<footer><div class="wrap"><span>Bohan Yang · The Chinese University of Hong Kong</span><span>bhyang@math.cuhk.edu.hk</span></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}]})}catch(e){}}</script>
+<script>
+{
+// Figures are drawn in a fixed reference size (data-w x data-h; data-wm x data-hm on narrow screens) and scaled by the
+// browser, so every figure keeps its proportions, and its marks and labels scale with it.
+const dims=s=>{const n=s.dataset.wm&&s.parentElement.clientWidth<(+s.dataset.nb||0.7*s.dataset.w),W=+(n?s.dataset.wm:s.dataset.w),H=+(n?s.dataset.hm:s.dataset.h),vb=`0 0 ${W} ${H}`;
+  if(s.getAttribute('viewBox')!==vb){s.setAttribute('viewBox',vb);s.style.aspectRatio=W+' / '+H;}return [W,H];};
+const fit=(s,draw)=>{let key='';const go=()=>{const [W,H]=dims(s),k=W+'x'+H;if(k!==key){key=k;draw(W,H);}};new ResizeObserver(go).observe(s.parentElement);go();};
+// Node values of the Hertz-type test (paper, section 6.2), step 2, treatment (A), N = 16, from Experiments/results/Exp2.mat
+// of the Fric_Cont_Elas_SDG repository. gm = g - u_n, rn = rho_n, d = u_t - w_t, sm = s - |rho_t|; cs: contact zone,
+// ss: stick zone, both of the reference solution (N = 256).
+const D={"1":{"x":[-0.46875,-0.40625,-0.34375,-0.28125,-0.21875,-0.15625,-0.09375,-0.03125,0.03125,0.09375,0.15625,0.21875,0.28125,0.34375,0.40625,0.46875],"gm":[0.0726569,0.0433277,0.0207519,0.00547585,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.00620419,0.0210914,0.0429524],"rn":[0.0,0.0,0.0,0.0,-0.142951,-0.292948,-0.340104,-0.36941,-0.383603,-0.372727,-0.329904,-0.258821,-0.0836236,0.0,0.0,0.0],"d":[-0.0140592,-0.0131345,-0.0117306,-0.0099047,-0.00474113,-0.00127573,0.0,0.0,0.0,0.0,-0.00106073,-0.00390481,-0.00920588,-0.011753,-0.0131026,-0.014038],"sm":[0.0,0.0,0.0,0.0,0.0,0.0,0.0177913,0.045541,0.0464209,0.0218461,0.0,0.0,0.0,0.0,0.0,0.0],"cs":[-0.2421875,0.296875],"ss":[-0.10546875,0.109375]},"10000":{"x":[-0.46875,-0.40625,-0.34375,-0.28125,-0.21875,-0.15625,-0.09375,-0.03125,0.03125,0.09375,0.15625,0.21875,0.28125,0.34375,0.40625,0.46875],"gm":[0.0687372,0.0395767,0.0175573,0.00350572,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.00132799,0.0139405,0.0349466],"rn":[0.0,0.0,0.0,0.0,-0.295657,-0.495321,-0.589803,-0.639107,-0.657028,-0.646184,-0.606682,-0.5271,-0.370928,0.0,0.0,0.0],"d":[-0.00801303,-0.00716634,-0.00600336,-0.00358791,-4.21237e-05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-0.00376687,-0.00604385,-0.00727909,-0.00813804],"sm":[0.0,0.0,0.0,0.0,0.0,0.0737684,0.108946,0.121725,0.121625,0.109152,0.0706834,0.000695314,0.0,0.0,0.0,0.0],"cs":[-0.25390625,0.328125],"ss":[-0.19921875,0.19921875]}};
+// slide 1: block clamped at the bottom, rigid cylinder pressed and dragged; zones of the reference solution, lambda = 1e4
+const scene=document.getElementById('fig-scene');
+fit(scene,(W,H)=>{
+  const X0=-1.25,X1=1.25,Y0=-0.3,Y1=1.72,k=Math.min(W/(X1-X0),H/(Y1-Y0))*0.75,ox=(W-k*(X1-X0))/2-k*X0,oy=H-4+k*Y0;
+  const P=(x,y)=>[ox+k*x,oy-k*y];
+  const z=D['10000'],cs=z.cs,ss=z.ss;let g='';
+  const [a,b]=P(-1,1),[c,d]=P(1,0);
+  g+=`<clipPath id="cyl-clip"><rect x="0" y="${P(0,Y1)[1]}" width="${W}" height="${P(0,1)[1]-P(0,Y1)[1]}"/></clipPath>`;
+  const C=P(0.04,2.0);
+  g+=`<circle cx="${C[0]}" cy="${C[1]}" r="${k}" fill="var(--ink)" fill-opacity=".07" stroke="var(--ink)" stroke-width="1.5" clip-path="url(#cyl-clip)"/>`;
+  g+=`<rect x="${a}" y="${b}" width="${c-a}" height="${d-b}" fill="var(--c1)" fill-opacity=".07" stroke="var(--ink)" stroke-width="1.5"/>`;
+  for(let x=-1;x<1.001;x+=0.1){const [p,q]=P(x,0),[r,s]=P(x-0.08,-0.08);g+=`<line x1="${p}" y1="${q}" x2="${r}" y2="${s}" stroke="var(--mute)" stroke-width="1"/>`;}
+  const seg=(x0,x1,col,op)=>{const [p,q]=P(x0,1),[r]=P(x1,1);g+=`<line x1="${p}" y1="${q}" x2="${r}" y2="${q}" stroke="${col}" stroke-opacity="${op}" stroke-width="9"/>`;};
+  seg(-0.5,cs[0],'var(--mute)',.5);seg(cs[0],ss[0],'var(--c2)',1);seg(ss[0],ss[1],'var(--c3)',1);seg(ss[1],cs[1],'var(--c2)',1);seg(cs[1],0.5,'var(--mute)',.5);
+  const arrow=(x0,y0,x1,y1)=>{const [p,q]=P(x0,y0),[r,s]=P(x1,y1),L=Math.hypot(r-p,s-q),u=(r-p)/L,v=(s-q)/L,h=Math.max(7,k*0.06);
+    g+=`<line x1="${p}" y1="${q}" x2="${r-u*h*0.6}" y2="${s-v*h*0.6}" stroke="var(--ink)" stroke-width="2"/><path d="M${r} ${s}L${r-u*h-v*h*0.5} ${s-v*h+u*h*0.5}L${r-u*h+v*h*0.5} ${s-v*h-u*h*0.5}Z" fill="var(--ink)"/>`;};
+  arrow(-0.3,1.62,-0.3,1.3);arrow(0.18,1.42,0.55,1.42);
+  const fs=Math.max(12,Math.min(16,k*0.075));
+  const T=(x,y,s,anc='middle',it=false)=>{const [p,q]=P(x,y);g+=`<text x="${p}" y="${q}" text-anchor="${anc}" font-size="${fs}" fill="var(--ink)"${it?' font-style="italic"':''}>${s}</text>`;};
+  T(-0.34,1.48,'press','end');T(0.37,1.48,'drag');T(0,0.45,'elastic body');T(0,-0.27,'clamped');T(0.98,1.55,'rigid cylinder','start');
+  scene.innerHTML=g;
+});
+// slide 4: node values; one segment per contact edge (the edge mean) with a marker at its midpoint
+const lams=['1','10000'],btns=[...document.querySelectorAll('#exact .seg button')];let lam='10000';
+const lim=(k,sgn)=>Math.max(...lams.flatMap(l=>D[l][k].map(v=>sgn*v)));
+const panel=(svg,up,dn,zones,upDisp)=>{const draw=()=>{const [W,H]=dims(svg);
+  const ml=50,mr=50,mt=10,mb=26,w=W-ml-mr,h=H-mt-mb,f=0.5,y0=mt+h*f;
+  const uM=lim(up,1)*1.08,dM=lim(dn,-1)*1.08,X=x=>ml+(x+0.5)*w,YU=v=>y0-v/uM*h*f,YD=v=>y0+(-v)/dM*h*(1-f);
+  const z=D[lam];let g='';
+  for(const [a,b,col,op] of zones(z))g+=`<rect x="${X(a)}" y="${mt}" width="${X(b)-X(a)}" height="${h}" fill="${col}" fill-opacity="${op}"/>`;
+  g+=`<line x1="${ml}" y1="${y0}" x2="${ml+w}" y2="${y0}" stroke="var(--mute)"/><rect x="${ml}" y="${mt}" width="${w}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
+  const nice=v=>{const e=10**Math.floor(Math.log10(v)),m=v/e;return (m>=5?5:m>=2?2:1)*e};
+  const tu=nice(uM/1.08*0.9),td=nice(dM/1.08*0.9),fmt=v=>+v.toPrecision(2);
+  g+=`<text x="${ml-6}" y="${YU(tu)+4}" text-anchor="end" font-size="12" fill="${upDisp?'var(--c1)':'var(--c2)'}">${fmt(tu)}</text><text x="${ml-6}" y="${y0+4}" text-anchor="end" font-size="12" fill="var(--mute)">0</text>`;
+  g+=`<text x="${ml+w+6}" y="${YD(-td)+4}" font-size="12" fill="${upDisp?'var(--c2)':'var(--c1)'}">${fmt(-td)}</text><text x="${ml+w+6}" y="${y0+4}" font-size="12" fill="var(--mute)">0</text>`;
+  g+=`<line x1="${ml-3}" y1="${YU(tu)}" x2="${ml}" y2="${YU(tu)}" stroke="var(--ink)"/><line x1="${ml+w}" y1="${YD(-td)}" x2="${ml+w+3}" y2="${YD(-td)}" stroke="var(--ink)"/>`;
+  for(const x of [-0.5,0,0.5])g+=`<text x="${X(x)}" y="${mt+h+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${x}</text>`;
+  const hw=w/32,cU=upDisp?'var(--c1)':'var(--c2)',cD=upDisp?'var(--c2)':'var(--c1)';
+  // marker size follows the panel width, so the 16 nodes stay well apart on narrow screens
+  const rr=Math.max(2.4,Math.min(4,w/85));
+  const mark=(x,y,disp,col)=>disp?`<circle cx="${x}" cy="${y}" r="${rr*0.8}" fill="${col}"/>`:`<circle cx="${x}" cy="${y}" r="${rr}" fill="var(--bg)" stroke="${col}" stroke-width="${rr<3?1.2:1.5}"/>`;
+  z.x.forEach((x,i)=>{const yu=YU(z[up][i]),yd=YD(z[dn][i]);
+    const dn1=`<line x1="${X(x)-hw}" y1="${yd}" x2="${X(x)+hw}" y2="${yd}" stroke="${cD}" stroke-width="1.5"/>`+mark(X(x),yd,!upDisp,cD);
+    const up1=`<line x1="${X(x)-hw}" y1="${yu}" x2="${X(x)+hw}" y2="${yu}" stroke="${cU}" stroke-width="1.5"/>`+mark(X(x),yu,upDisp,cU);
+    g+=upDisp?dn1+up1:up1+dn1;});
+  svg.innerHTML=g;};fit(svg,()=>draw());return draw;};
+const nsvg=document.getElementById('fig-normal'),tsvg=document.getElementById('fig-tangential');
+// normal law: upper half g - u_n (>= 0), lower half rho_n (<= 0); friction law: upper half s - |rho_t| (>= 0), lower half u_t - w_t (here <= 0).
+// Displacement-type values: filled teal markers; traction-type values: hollow brick markers.
+const draws=[panel(nsvg,'gm','rn',z=>[[-0.5,z.cs[0],'var(--c1)',.14],[z.cs[1],0.5,'var(--c1)',.14]],true),
+panel(tsvg,'sm','d',z=>[[z.cs[0],z.ss[0],'var(--c2)',.12],[z.ss[0],z.ss[1],'var(--c3)',.22],[z.ss[1],z.cs[1],'var(--c2)',.12]],false)];
+const set=l=>{lam=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false'));
+  draws.forEach(f=>f());};
+btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
+set('10000');
+}
+</script>
+<script src="../deck.js"></script>
+</body>
+</html>
