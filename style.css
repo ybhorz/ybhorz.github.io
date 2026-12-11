@@ -88,7 +88,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
 .frame .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2.4vw,32px);align-items:center}
 .frame .cols .ph{aspect-ratio:4/3;height:auto}
 .frame .center{display:grid;gap:12px}
-.frame .math{font-size:clamp(18px,2vw,22px);text-align:center;max-width:none;overflow-x:auto;overflow-y:hidden}
+/* display formulas at the body size: KaTeX already draws math about 1.2 times larger than the surrounding text */
+.frame .math{font-size:16px;text-align:center;max-width:none;overflow-x:auto;overflow-y:hidden}
 .frame .math .katex{white-space:nowrap}
 .frame .cap,.frame .legend,.frame .cap p{font-size:14px;color:var(--mute)}
 .frame .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:none}
